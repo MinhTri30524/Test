@@ -1097,6 +1097,8 @@ function epolume_home_sales_ready_shortcode() {
             </div>
         </section>
 
+        <?php echo epolume_home_videos_markup(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+
         <section class="epolume-home-section epolume-home-categories" aria-label="<?php esc_attr_e( 'Shop EpoLume collections', 'woodmart-child' ); ?>">
             <div class="epolume-home-section__head">
                 <p><?php esc_html_e( 'COLLECTIONS', 'woodmart-child' ); ?></p>
@@ -1112,7 +1114,7 @@ function epolume_home_sales_ready_shortcode() {
             </div>
         </section>
 
-        <?php echo epolume_home_videos_markup(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+        <?php echo epolume_home_images_markup(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
         <?php echo epolume_home_reviews_markup(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
@@ -1246,6 +1248,144 @@ function epolume_home_videos_markup() {
         setInterval(function() {
             goTo(current + 1);
         }, interval);
+
+        var startX = 0, isDragging = false;
+        track.addEventListener('mousedown', function(e) {
+            startX = e.pageX;
+            isDragging = true;
+            track.style.cursor = 'grabbing';
+        });
+        document.addEventListener('mousemove', function(e) {
+            if (!isDragging) return;
+            track.style.transition = 'none';
+            var slideW = slides[0].getBoundingClientRect().width + parseFloat(getComputedStyle(slides[0]).marginRight || 0);
+            var dx = e.pageX - startX;
+            track.style.transform = 'translateX(' + (dx - current * slideW) + 'px)';
+        });
+        document.addEventListener('mouseup', function(e) {
+            if (!isDragging) return;
+            isDragging = false;
+            track.style.cursor = '';
+            track.style.transition = 'transform 0.7s ease';
+            var slideW = slides[0].getBoundingClientRect().width + parseFloat(getComputedStyle(slides[0]).marginRight || 0);
+            var dx = e.pageX - startX;
+            if (dx < -50) goTo(current + 1);
+            else if (dx > 50) goTo(current - 1);
+            else goTo(current);
+        });
+        track.addEventListener('touchstart', function(e) {
+            startX = e.touches[0].pageX;
+        }, {passive: true});
+        track.addEventListener('touchmove', function(e) {
+            track.style.transition = 'none';
+            var slideW = slides[0].getBoundingClientRect().width + parseFloat(getComputedStyle(slides[0]).marginRight || 0);
+            var dx = e.touches[0].pageX - startX;
+            track.style.transform = 'translateX(' + (dx - current * slideW) + 'px)';
+        }, {passive: true});
+        track.addEventListener('touchend', function(e) {
+            track.style.transition = 'transform 0.7s ease';
+            var slideW = slides[0].getBoundingClientRect().width + parseFloat(getComputedStyle(slides[0]).marginRight || 0);
+            var dx = e.changedTouches[0].pageX - startX;
+            if (dx < -50) goTo(current + 1);
+            else if (dx > 50) goTo(current - 1);
+            else goTo(current);
+        }, {passive: true});
+    })();
+    </script>
+    <?php
+    return ob_get_clean();
+}
+
+function epolume_home_images_markup() {
+    $images = array(
+        'https://rescenestudio.com/cdn/shop/files/Darth_Vader_Resin_Lamp_02.jpg?v=1781342027&width=3840',
+        'https://rescenestudio.com/cdn/shop/files/Darth_Varder_Resin_Lamp_03.jpg?v=1781342027&width=3840',
+        'https://rescenestudio.com/cdn/shop/files/Darth_Vader_Resin_Lamp_086bbfa7-69b1-4002-81f9-2297335f5980.jpg?v=1781342027&width=3840',
+        'https://rescenestudio.com/cdn/shop/files/Darth_Vader_Resin_Lamp_086bbfa7-69b1-4002-81f9-2297335f5980.jpg?v=1781342027&width=3840',
+        'https://rescenestudio.com/cdn/shop/files/Hulk_Resin_Lamp.jpg?v=1778928444&width=3840',
+        'https://rescenestudio.com/cdn/shop/files/Goku_vs_Vegeta_Resin_Lamp.jpg?v=1778928444&width=3840',
+    );
+
+    $total       = count( $images );
+    $visible     = 4;
+    $clone_count = $visible;
+
+    ob_start();
+    ?>
+    <section class="epolume-home-section epolume-home-images" aria-label="Product image gallery">
+        <div class="epolume-home-section__head">
+            <p><?php esc_html_e( 'GALLERY', 'woodmart-child' ); ?></p>
+            <h2><?php esc_html_e( 'See the craft up close.', 'woodmart-child' ); ?></h2>
+        </div>
+        <div class="epolume-home-images__wrapper" data-total="<?php echo esc_attr( $total ); ?>">
+            <button class="epolume-home-images__arrow epolume-home-images__arrow--prev" aria-label="Previous">&#10094;</button>
+            <div class="epolume-home-images__track">
+                <?php for ( $i = 0; $i < $total; $i++ ) : ?>
+                    <div class="epolume-home-images__slide">
+                        <img src="<?php echo esc_url( $images[ $i ] ); ?>" alt="" loading="lazy">
+                    </div>
+                <?php endfor; ?>
+                <?php for ( $i = 0; $i < $clone_count; $i++ ) : ?>
+                    <div class="epolume-home-images__slide epolume-home-images__slide--clone">
+                        <img src="<?php echo esc_url( $images[ $i ] ); ?>" alt="" loading="lazy">
+                    </div>
+                <?php endfor; ?>
+            </div>
+            <button class="epolume-home-images__arrow epolume-home-images__arrow--next" aria-label="Next">&#10095;</button>
+        </div>
+        <div class="epolume-home-images__dots"></div>
+    </section>
+    <script>
+    (function(){
+        var wrapper = document.querySelector('.epolume-home-images__wrapper');
+        if (!wrapper) return;
+        var track   = wrapper.querySelector('.epolume-home-images__track');
+        var slides  = wrapper.querySelectorAll('.epolume-home-images__slide');
+        var total   = parseInt(wrapper.getAttribute('data-total')) || 6;
+        var current = 0;
+        var prevBtn = wrapper.querySelector('.epolume-home-images__arrow--prev');
+        var nextBtn = wrapper.querySelector('.epolume-home-images__arrow--next');
+        var dotsContainer = wrapper.nextElementSibling;
+        var dots = [];
+
+        function updateDots() {
+            dots.forEach(function(d, i) {
+                d.classList.toggle('active', i === current);
+            });
+        }
+        if (dotsContainer) {
+            for (var i = 0; i < total; i++) {
+                var dot = document.createElement('button');
+                dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+                dot.addEventListener('click', function(idx) {
+                    return function() { goTo(idx); };
+                }(i));
+                dotsContainer.appendChild(dot);
+                dots.push(dot);
+            }
+            updateDots();
+        }
+
+        function goTo(index) {
+            if (index >= total) {
+                current = 0;
+                track.style.transition = 'none';
+                track.style.transform = 'translateX(0)';
+                track.offsetHeight;
+                track.style.transition = 'transform 0.7s ease';
+                updateDots();
+                return;
+            }
+            if (index < 0) index = total - 1;
+            current = index;
+            var slideW = slides[0].getBoundingClientRect().width + parseFloat(getComputedStyle(slides[0]).marginRight || 0);
+            track.style.transform = 'translateX(-' + (current * slideW) + 'px)';
+            updateDots();
+        }
+        track.style.transition = 'transform 0.7s ease';
+
+        if (prevBtn) prevBtn.addEventListener('click', function() { goTo(current - 1); });
+        if (nextBtn) nextBtn.addEventListener('click', function() { goTo(current + 1); });
 
         var startX = 0, isDragging = false;
         track.addEventListener('mousedown', function(e) {

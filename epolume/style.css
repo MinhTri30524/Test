@@ -2051,3 +2051,89 @@ body.woocommerce-checkout .epolume-site-footer__inner {
 .epolume-home-videos__dots button.active {
     background: #333;
 }
+
+/* ---------- Images carousel ---------- */
+.epolume-home-images {
+    overflow: hidden;
+    position: relative;
+}
+.epolume-home-images__wrapper {
+    position: relative;
+    max-width: 1360px;
+    margin: 2rem auto 0;
+    padding: 0 60px;
+    overflow: clip;
+}
+.epolume-home-images__track {
+    display: flex;
+    transition: transform 0.7s ease;
+    will-change: transform;
+}
+.epolume-home-images__slide {
+    flex: 0 0 calc(25% - 15px);
+    min-width: 260px;
+    margin-right: 20px;
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+}
+.epolume-home-images__slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+}
+.epolume-home-images__arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(255,255,255,0.9);
+    color: #333;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    padding: 0;
+    line-height: 1;
+}
+.epolume-home-images__arrow:hover {
+    background: #fff;
+}
+.epolume-home-images__arrow--prev {
+    left: 8px;
+}
+.epolume-home-images__arrow--next {
+    right: 8px;
+}
+.epolume-home-images__dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 1.5rem;
+}
+.epolume-home-images__dots button {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 0;
+    background: #ccc;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+    min-height: 0;
+    flex: none;
+    transition: background 0.3s;
+}
+.epolume-home-images__dots button.active {
+    background: #333;
+}
