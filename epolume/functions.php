@@ -1114,6 +1114,8 @@ function epolume_home_sales_ready_shortcode() {
             </div>
         </section>
 
+        <?php echo epolume_home_marquee_markup(); ?>
+
         <?php echo epolume_home_images_markup(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
         <?php echo epolume_home_reviews_markup(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
@@ -1129,6 +1131,26 @@ function epolume_home_sales_ready_shortcode() {
 }
 
 add_shortcode( 'epolume_home_sales_ready', 'epolume_home_sales_ready_shortcode' );
+
+function epolume_home_marquee_markup() {
+    $text = 'Handcrafted Resin Lamp';
+    $gradient = 'linear-gradient(193deg, rgba(16, 49, 142, 1), rgba(232, 215, 255, 1))';
+    ob_start();
+    ?>
+    <section class="epolume-home-marquee">
+        <div class="epolume-home-marquee__track">
+            <?php for ( $i = 0; $i < 8; $i++ ) : ?>
+                <span class="epolume-home-marquee__text"<?php echo $i > 0 ? ' aria-hidden="true"' : ''; ?>>
+                    <span style="background: <?php echo esc_attr( $gradient ); ?>; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+                        <?php echo esc_html( $text ); ?>
+                    </span>
+                </span>
+            <?php endfor; ?>
+        </div>
+    </section>
+    <?php
+    return ob_get_clean();
+}
 
 function epolume_home_videos_markup() {
     $poster = 'https://rescenestudio.com/cdn/shop/files/preview_images/7d6a5eec1d3f4ed5a03f22147fe68165.thumbnail.0000000000.jpg?v=1768823474';

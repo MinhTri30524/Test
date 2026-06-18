@@ -2137,3 +2137,29 @@ body.woocommerce-checkout .epolume-site-footer__inner {
 .epolume-home-images__dots button.active {
     background: #333;
 }
+
+.epolume-home-marquee {
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    overflow: hidden;
+    padding: 1.5rem 0;
+    background: #f8f8ff;
+}
+.epolume-home-marquee__track {
+    display: flex;
+    gap: 0;
+    width: max-content;
+    animation: epolumeMarquee 20s linear infinite;
+}
+.epolume-home-marquee__text {
+    flex: none;
+    font-size: 4rem;
+    font-weight: 800;
+    white-space: nowrap;
+    padding: 0 2rem;
+    letter-spacing: 0.02em;
+}
+@keyframes epolumeMarquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
